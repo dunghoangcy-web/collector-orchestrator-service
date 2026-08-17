@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: vn.ebs.collector.orchestrator.application.source.SourceLifecycleServiceTest
--------------------------------------------------------------------------------
-Tests run: 10, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.170 s -- in vn.ebs.collector.orchestrator.application.source.SourceLifecycleServiceTest

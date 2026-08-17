@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: vn.ebs.collector.orchestrator.domain.source.SourceValidationTest
--------------------------------------------------------------------------------
-Tests run: 9, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.029 s -- in vn.ebs.collector.orchestrator.domain.source.SourceValidationTest

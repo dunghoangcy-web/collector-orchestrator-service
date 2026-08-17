@@ -1,4 +1,0 @@
--------------------------------------------------------------------------------
-Test set: vn.ebs.collector.orchestrator.domain.job.retry.RetryPolicyTest
--------------------------------------------------------------------------------
-Tests run: 37, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.055 s -- in vn.ebs.collector.orchestrator.domain.job.retry.RetryPolicyTest
