@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vn.ebs.collector.orchestrator.application.job.TriggerCrawlJobServiceTest
+-------------------------------------------------------------------------------
+Tests run: 6, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.202 s -- in vn.ebs.collector.orchestrator.application.job.TriggerCrawlJobServiceTest

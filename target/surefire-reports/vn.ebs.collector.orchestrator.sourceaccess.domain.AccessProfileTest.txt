@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vn.ebs.collector.orchestrator.sourceaccess.domain.AccessProfileTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.003 s -- in vn.ebs.collector.orchestrator.sourceaccess.domain.AccessProfileTest

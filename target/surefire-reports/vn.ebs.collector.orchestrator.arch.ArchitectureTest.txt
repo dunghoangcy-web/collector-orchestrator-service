@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vn.ebs.collector.orchestrator.arch.ArchitectureTest
+-------------------------------------------------------------------------------
+Tests run: 2, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 4.266 s -- in vn.ebs.collector.orchestrator.arch.ArchitectureTest

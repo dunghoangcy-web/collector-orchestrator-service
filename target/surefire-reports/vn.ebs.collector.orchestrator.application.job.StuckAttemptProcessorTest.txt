@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vn.ebs.collector.orchestrator.application.job.StuckAttemptProcessorTest
+-------------------------------------------------------------------------------
+Tests run: 3, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.033 s -- in vn.ebs.collector.orchestrator.application.job.StuckAttemptProcessorTest

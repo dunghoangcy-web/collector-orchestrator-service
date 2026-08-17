@@ -1,0 +1,4 @@
+-------------------------------------------------------------------------------
+Test set: vn.ebs.collector.orchestrator.application.job.ExecutionCompletionServiceTest
+-------------------------------------------------------------------------------
+Tests run: 8, Failures: 0, Errors: 0, Skipped: 0, Time elapsed: 0.820 s -- in vn.ebs.collector.orchestrator.application.job.ExecutionCompletionServiceTest

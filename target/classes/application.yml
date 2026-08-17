@@ -1,0 +1,104 @@
+spring:
+  application:
+    name: collector-orchestrator-service
+  profiles:
+    active: ${EBS_COLLECTOR_ROLE:local}
+    group:
+      local: api,worker,outbox
+  datasource:
+    url: ${EBS_COLLECTOR_DATABASE_URL:jdbc:postgresql://localhost:5432/ebs}
+    username: ${EBS_COLLECTOR_DATABASE_USER:ebs}
+    password: ${EBS_COLLECTOR_DATABASE_PASSWORD:ebs-local}
+  flyway:
+    enabled: ${EBS_COLLECTOR_MIGRATE_ON_START:true}
+    schemas: collector
+    default-schema: collector
+    locations: classpath:db/migration
+  kafka:
+    bootstrap-servers: ${EBS_KAFKA_BOOTSTRAP_SERVERS:localhost:9092}
+    producer:
+      acks: all
+      key-serializer: org.apache.kafka.common.serialization.StringSerializer
+      value-serializer: org.apache.kafka.common.serialization.StringSerializer
+      properties:
+        enable.idempotence: true
+    consumer:
+      group-id: collector-orchestrator-news-completed
+      auto-offset-reset: earliest
+      enable-auto-commit: false
+      key-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+      value-deserializer: org.apache.kafka.common.serialization.StringDeserializer
+    listener:
+      ack-mode: MANUAL_IMMEDIATE
+  jackson:
+    property-naming-strategy: SNAKE_CASE
+    default-property-inclusion: non_null
+    serialization:
+      write-dates-as-timestamps: false
+    deserialization:
+      fail-on-unknown-properties: true
+
+server:
+  port: ${EBS_HTTP_PORT:8090}
+
+management:
+  endpoints:
+    web:
+      base-path: /
+      exposure:
+        include: health,prometheus
+      path-mapping:
+        prometheus: metrics
+  endpoint:
+    health:
+      probes:
+        enabled: true
+      group:
+        live:
+          include: livenessState
+        ready:
+          include: readinessState,db
+
+ebs:
+  facebook-adapter:
+    base-url: ${EBS_FACEBOOK_ADAPTER_URL:http://localhost:8080}
+  source-access:
+    secret-store: ${EBS_SOURCE_ACCESS_SECRET_STORE:memory}
+    open-bao-url: ${EBS_OPENBAO_URL:http://localhost:8200}
+    open-bao-token: ${EBS_OPENBAO_TOKEN:}
+    open-bao-mount: ${EBS_OPENBAO_MOUNT:secret}
+    grant-ttl-seconds: ${EBS_SOURCE_ACCESS_GRANT_TTL_SECONDS:60}
+    lease-ttl-seconds: ${EBS_SOURCE_ACCESS_LEASE_TTL_SECONDS:120}
+    upload-token-ttl-seconds: ${EBS_SOURCE_ACCESS_UPLOAD_TOKEN_TTL_SECONDS:600}
+    watchdog-delay-ms: ${EBS_SOURCE_ACCESS_WATCHDOG_DELAY_MS:5000}
+  collector:
+    news-request-topic: ${EBS_ORCH_NEWS_REQUEST_TOPIC:collector.news.execution.requested}
+    news-completed-topic: ${EBS_ORCH_NEWS_COMPLETED_TOPIC:collector.news.execution.completed}
+    news-dlq-topic: ${EBS_ORCH_NEWS_DLQ_TOPIC:collector.news.execution.requested.dlq}
+    crawler-base-url: ${EBS_ORCH_CRAWLER_BASE_URL:http://localhost:8070}
+    dispatch-batch-size: ${EBS_ORCH_DISPATCH_BATCH_SIZE:20}
+    dispatch-poll-delay-ms: ${EBS_ORCH_DISPATCH_POLL_DELAY_MS:2000}
+    outbox-batch-size: ${EBS_ORCH_OUTBOX_BATCH_SIZE:50}
+    outbox-idle-poll-delay-ms: ${EBS_ORCH_OUTBOX_IDLE_POLL_DELAY_MS:1000}
+    default-deadline-seconds: ${EBS_ORCH_DEFAULT_DEADLINE_SECONDS:900}
+    default-max-attempts: ${EBS_ORCH_DEFAULT_MAX_ATTEMPTS:3}
+    retry-backoff-base-seconds: ${EBS_ORCH_RETRY_BACKOFF_BASE_SECONDS:30}
+    retry-backoff-max-seconds: ${EBS_ORCH_RETRY_BACKOFF_MAX_SECONDS:900}
+    dispatch-defer-max-count: ${EBS_ORCH_DISPATCH_DEFER_MAX_COUNT:20}
+    watchdog-poll-delay-ms: ${EBS_ORCH_WATCHDOG_POLL_DELAY_MS:5000}
+    watchdog-grace-seconds: ${EBS_ORCH_WATCHDOG_GRACE_SECONDS:30}
+    orphan-sweep-poll-delay-ms: ${EBS_ORCH_ORPHAN_SWEEP_POLL_DELAY_MS:25000}
+
+logging:
+  structured:
+    format:
+      console: logstash
+
+---
+spring:
+  config:
+    activate:
+      on-profile: migrate
+  main:
+    web-application-type: none
+    banner-mode: off
